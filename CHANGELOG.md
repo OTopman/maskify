@@ -6,6 +6,10 @@
 All notable changes to this project will be documented in this file.
 
 
+## v6.2.1 - 2026-12-09
+### 🛠 Fixes
+- **Node.js ESM Module Resolution (`ERR_MODULE_NOT_FOUND`)**: Added an AST-based post-build step (`scripts/fix-esm-imports.js`) during `build:esm` to rewrite extensionless relative specifiers in `dist/esm` to explicit `.js` and `/index.js` extensions. All ESM entrypoints (`maskify-ts`, `maskify-ts/stream`, `maskify-ts/middlewares`, `maskify-ts/middlewares/*`, `maskify-ts/zod`, `maskify-ts/graphql`, `maskify-ts/decorators/mask`, `maskify-ts/utils/paths`) now load cleanly in Node.js ES modules.
+
 ## v6.2.0 - 2026-10-14
 ### 🚀 New Features
 - **IBAN Masker & ISO 7064 Checksum Validator (`maskIban`, `m.iban`, `isValidIban`)**: Added support for International Bank Account Numbers with ISO 7064 Mod 97-10 check digit verification, format-preserving masking (keeping country code and last 4 account digits), and schema builder integration.

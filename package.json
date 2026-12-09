@@ -1,6 +1,6 @@
 {
   "name": "maskify-ts",
-  "version": "6.2.0",
+  "version": "6.2.1",
   "description": "Production-grade data masking for Node.js — GDPR/HIPAA compliant, type-safe, high-performance",
   "type": "commonjs",
   "main": "./dist/cjs/index.js",
@@ -85,7 +85,7 @@
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "npm run build:esm && npm run build:cjs && npm run build:types && npm run build:cli && npm run build:esm-pkg",
-    "build:esm": "tsc -p tsconfig.build.json --module esnext --outDir dist/esm",
+    "build:esm": "tsc -p tsconfig.build.json --module esnext --outDir dist/esm && node scripts/fix-esm-imports.js dist/esm",
     "build:cjs": "tsc -p tsconfig.build.json --module commonjs --outDir dist/cjs",
     "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly --outDir dist/types",
     "build:cli": "chmod +x dist/cjs/cli/index.js 2>/dev/null || true",
